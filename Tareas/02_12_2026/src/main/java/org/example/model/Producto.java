@@ -90,7 +90,7 @@ public class Producto {
 
     @Override
     public String toString() {
-        return "Pedido{" +
+        return "Producto{" +
                 "id=" + id +
                 ", referencia='" + referencia + '\'' +
                 ", nombre='" + nombre + '\'' +

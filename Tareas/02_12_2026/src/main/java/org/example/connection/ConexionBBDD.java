@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class ConexionBBDD {
-    private static final String URL = "jdbc:mysql://100.87.254.106:3306/?allowMultiQueries=true&noAccessToProcedureBodies=true";
+    private static final String URL = "jdbc:mysql://100.87.254.23:3306/?allowMultiQueries=true&noAccessToProcedureBodies=true";
     private static final String USER = "root";
     private static final String PASSWORD = "1Q2W3E4R";
     private static final String PATHSCRIPT = "setup_almacen.sql";
@@ -18,9 +18,9 @@ public class ConexionBBDD {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    public static void ejecutarScripts(Connection cn, String pathScript){
+    public static void ejecutarScripts(Connection cn){
         try (Statement st = cn.createStatement()){
-            String sqlDML = Files.readString(Path.of(pathScript));
+            String sqlDML = Files.readString(Path.of(PATHSCRIPT));
             st.execute(sqlDML);
         }catch (IOException e){
             System.out.println(e.getMessage());

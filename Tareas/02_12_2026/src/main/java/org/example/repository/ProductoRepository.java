@@ -6,15 +6,10 @@ import org.example.model.Producto;
 import java.sql.*;
 
 public class ProductoRepository {
-    private final Connection cn;
     private static final String PATHSCRIPT = "setup_almacen.sql";
 
 
-    public ProductoRepository() throws SQLException {
-        cn = ConexionBBDD.getConnection();
-    }
-
-    public boolean insertarProducto(Producto producto){
+    public boolean insertarProducto(Connection cn, Producto producto){
         try (PreparedStatement pt = cn.prepareStatement("INSERT INTO productos(referencia, nombre, precio, stock) VALUES (?,?,?,?)", Statement.RETURN_GENERATED_KEYS)){
             pt.setString(1, producto.getReferencia());
             pt.setString(2, producto.getNombre());
@@ -26,7 +21,7 @@ public class ProductoRepository {
                     producto.setId(rs.getInt(1));
                 }
             }
-            System.out.println("Se inserta con exito: "+ producto+ "con id: "+producto.getId());
+            System.out.println("Se inserta con exito: "+ producto);
             return true;
         }catch (SQLException e){
             System.out.println(e.getMessage());
@@ -34,7 +29,7 @@ public class ProductoRepository {
         }
     }
 
-    public Producto findById(Integer id){
+    public Producto findById(Connection cn, Integer id){
         try(PreparedStatement pt = cn.prepareStatement("SELECT * FROM productos WHERE id = ?")){
             pt.setInt(1,id);
             ResultSet rs = pt.executeQuery();
@@ -43,8 +38,8 @@ public class ProductoRepository {
                 String nombre = rs.getString("nombre");
                 Double precio = rs.getDouble("precio");
                 Integer stock = rs.getInt("stock");
-                System.out.println(new Producto(referencia, nombre, precio, stock));
-                return new Producto(referencia, nombre, precio, stock);
+                System.out.println(new Producto(id ,referencia, nombre, precio, stock));
+                return new Producto(id ,referencia, nombre, precio, stock);
             }
         }catch (SQLException e){
             System.out.println(e.getMessage());
@@ -52,7 +47,7 @@ public class ProductoRepository {
         return null;
     }
 
-    public boolean deleteById(Integer id){
+    public boolean deleteById(Connection cn, Integer id){
         try (PreparedStatement pt = cn.prepareStatement("DELETE FROM productos WHERE id = ?")){
             pt.setInt(1, id);
             return pt.executeUpdate() > 0;
@@ -62,7 +57,7 @@ public class ProductoRepository {
         }
     }
 
-    public boolean update(Producto producto){
+    public boolean update(Connection cn, Producto producto){
         try(PreparedStatement pt = cn.prepareStatement("UPDATE productos SET referencia = ?, nombre = ?, precio = ?, stock = ? WHERE id = ?")){
             pt.setString(1, producto.getReferencia());
             pt.setString(2, producto.getNombre());

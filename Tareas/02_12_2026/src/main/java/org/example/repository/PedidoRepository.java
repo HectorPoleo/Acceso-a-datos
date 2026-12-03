@@ -6,14 +6,10 @@ import org.example.model.Pedido;
 import java.sql.*;
 
 public class PedidoRepository {
-    private final Connection cn;
     private static final String PATHSCRIPT = "setup_almacen.sql";
 
-    public PedidoRepository()throws SQLException {
-        cn = ConexionBBDD.getConnection();
-    }
 
-    public boolean insertarPedido(Pedido pedido){
+    public boolean insertarPedido(Connection cn,Pedido pedido){
         try (PreparedStatement pt = cn.prepareStatement("INSERT INTO pedidos(idProducto, cliente, cantidad, total, observaciones) VALUES (?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)){
             pt.setInt(1, pedido.getIdProducto());
             pt.setString(2, pedido.getCliente());
@@ -34,7 +30,7 @@ public class PedidoRepository {
         }
     }
 
-    public Pedido findById(Integer id){
+    public Pedido findById(Connection cn,Integer id){
         try (PreparedStatement pt = cn.prepareStatement("SELECT * FROM pedidos WHERE id = ?")){
             pt.setInt(1, id);
             ResultSet rs = pt.executeQuery();
